@@ -1,0 +1,261 @@
+/* =========================================================
+   ESTILOS - Golondrina Tattoo & Piercing (versión dark)
+   Paleta: negro, hueso, violeta stencil.
+   Títulos en letra gótica (Pirata One).
+   ========================================================= */
+
+/* ----- 1. Variables ----- */
+:root {
+  --fondo: #0c0b0e;          /* negro principal */
+  --negro: #000000;          /* secciones más oscuras */
+  --superficie: #17151b;     /* tarjetas y recuadros */
+  --morado-noche: #1b1524;   /* sección de perforaciones */
+  --hueso: #ece7df;          /* texto principal */
+  --gris: #9d98a6;           /* texto secundario */
+  --linea: #2b2832;          /* líneas divisorias */
+  --violeta: #8f72ff;        /* acento: tinta de stencil */
+  --violeta-suave: rgba(143, 114, 255, 0.14);
+
+  --titulos: "Pirata One", "UnifrakturMaguntia", "Old English Text MT", serif;
+  --texto: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --ancho: 1200px;
+}
+
+/* ----- 2. Base ----- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hueso);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+
+/* Títulos góticos: grandes, nunca en mayúsculas (la letra gótica no se lee en mayúsculas) */
+h1, h2 { font-family: var(--titulos); font-weight: 400; line-height: 0.95; letter-spacing: 0.01em; }
+h2 { font-size: clamp(3rem, 6.5vw, 5.4rem); }
+/* Subtítulos en letra normal, para que se lean bien */
+h3 { font-family: var(--texto); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.3; }
+
+a:focus-visible, button:focus-visible, figure:focus-visible, input:focus-visible + span {
+  outline: 2px solid var(--violeta); outline-offset: 3px;
+}
+
+/* ----- 3. Botones ----- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 26px;
+  font: inherit; font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.boton-tinta, .boton-papel { background: var(--hueso); color: var(--negro); }
+.boton-tinta:hover, .boton-papel:hover { background: var(--violeta); color: var(--negro); }
+.boton-violeta { background: var(--violeta); color: var(--negro); }
+.boton-violeta:hover { background: var(--hueso); }
+.enlace { color: var(--hueso); font-weight: 600; text-underline-offset: 6px; text-decoration-color: var(--violeta); }
+
+/* ----- 4. Menú ----- */
+.encabezado { position: sticky; top: 0; z-index: 40; background: rgba(12, 11, 14, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+.encabezado-fila { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--hueso); text-decoration: none; }
+.logo span { font-family: var(--titulos); font-size: 2rem; line-height: 1; }
+.logo-ave { width: 44px; height: 30px; fill: none; stroke: var(--violeta); stroke-width: 1.4; stroke-linejoin: round; }
+.logo-ave circle { fill: var(--violeta); }
+.navegacion { display: flex; gap: 30px; }
+.navegacion a { color: var(--gris); text-decoration: none; font-weight: 500; }
+.navegacion a:hover { color: var(--hueso); }
+.boton-menu { display: none; width: 44px; height: 44px; background: none; border: none; cursor: pointer; }
+.boton-menu span { display: block; width: 24px; height: 2px; margin: 6px auto; background: var(--hueso); transition: transform .25s; }
+
+/* ----- 5. Fotos y huecos para imágenes -----
+   Si la imagen no existe, se ve un recuadro con líneas tipo stencil
+   y el nombre del archivo que debes agregar. */
+.foto {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--superficie);
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(143,114,255,.10) 14px 15px);
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+.foto-hueco {
+  position: absolute; left: 14px; bottom: 12px;
+  font-size: 0.8rem; color: var(--violeta);
+  font-family: var(--texto);
+}
+
+/* ----- 6. Portada ----- */
+.portada { padding: 72px 0 96px; border-bottom: 1px solid var(--linea); }
+.portada-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: 64px; align-items: end; }
+.portada h1 { font-size: clamp(3.6rem, 8.5vw, 7.6rem); line-height: 0.92; margin-bottom: 28px; }
+.portada-texto p { font-size: 1.2rem; color: var(--gris); max-width: 46ch; margin-bottom: 36px; }
+.portada-acciones { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.foto-portada { aspect-ratio: 4 / 5; }
+
+/* ----- 7. Secciones ----- */
+.seccion { padding: 104px 0; scroll-margin-top: 74px; }
+.seccion-tinta { background: var(--negro); }
+.seccion-piel { background: var(--morado-noche); }
+.seccion-encabezado { max-width: 640px; margin-bottom: 44px; }
+.seccion-encabezado h2 { margin-bottom: 14px; }
+.seccion-encabezado p { color: var(--gris); font-size: 1.12rem; }
+
+/* ----- 8. Galería (elemento estrella) ----- */
+.filtros { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 32px; border-bottom: 1px solid var(--linea); }
+.filtro {
+  padding: 10px 0 14px;
+  background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font: inherit; font-weight: 500; color: var(--gris); cursor: pointer;
+}
+.filtro:hover { color: var(--hueso); }
+.filtro.activo { color: var(--hueso); border-bottom-color: var(--violeta); }
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 240px;
+  grid-auto-flow: dense;     /* acomoda las fotos sin huecos */
+  gap: 14px;
+}
+.foto-galeria { cursor: zoom-in; margin: 0; }
+.foto-galeria.alta { grid-row: span 2; }
+.foto-galeria.ancha { grid-column: span 2; }
+.foto-galeria.oculta { display: none; }
+
+/* Texto que aparece al pasar el mouse */
+.foto-galeria figcaption {
+  position: absolute; inset: auto 0 0 0; z-index: 2;
+  padding: 44px 16px 14px;
+  color: var(--hueso);
+  font-family: var(--titulos); font-size: 1.6rem; line-height: 1.05;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .25s, transform .25s;
+}
+.foto-galeria figcaption span { display: block; font-family: var(--texto); font-size: 0.85rem; color: var(--gris); margin-top: 6px; }
+.foto-galeria:hover figcaption, .foto-galeria:focus-visible figcaption { opacity: 1; transform: none; }
+.foto-galeria .foto-hueco { left: auto; right: 12px; top: 10px; bottom: auto; }
+
+/* ----- 9. Visor de fotos ----- */
+.visor {
+  margin: auto;
+  width: min(920px, 92vw);
+  border: 1px solid var(--linea);
+  background: var(--fondo); color: var(--hueso);
+  padding: 20px;
+}
+.visor::backdrop { background: rgba(0,0,0,.88); }
+.visor-cerrar { display: block; margin-left: auto; margin-bottom: 12px; }
+.visor-imagen { aspect-ratio: 4 / 3; background: var(--superficie); }
+.visor-imagen img { width: 100%; height: 100%; object-fit: contain; }
+.visor-texto { font-family: var(--titulos); font-size: 2rem; line-height: 1.05; margin: 16px 0; }
+.visor-texto span { display: block; font-family: var(--texto); font-size: 0.9rem; color: var(--gris); margin-top: 6px; }
+.visor-flechas { display: flex; justify-content: space-between; }
+.visor button {
+  background: none; border: 1px solid var(--linea); color: var(--hueso);
+  padding: 8px 16px; font: inherit; cursor: pointer;
+}
+.visor button:hover { border-color: var(--violeta); }
+
+/* ----- 10. Artistas ----- */
+.artistas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foto-artista { aspect-ratio: 3 / 4; margin-bottom: 20px; filter: grayscale(1) contrast(1.1); }
+.artista h3 { font-family: var(--titulos); font-weight: 400; font-size: 2.2rem; line-height: 1; margin-bottom: 6px; }
+.artista-estilo { color: var(--violeta); font-weight: 500; margin-bottom: 12px; }
+.artista p:last-child { color: var(--gris); max-width: 38ch; }
+
+/* ----- 11. Cotizador ----- */
+.cotizar-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.cotizador { background: var(--superficie); border: 1px solid var(--linea); padding: 32px; }
+.cotizador fieldset { border: none; margin-bottom: 26px; }
+.cotizador legend { font-weight: 600; margin-bottom: 10px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones label { cursor: pointer; }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones span {
+  display: inline-flex; flex-direction: column;
+  padding: 10px 16px;
+  border: 1px solid var(--linea);
+  font-weight: 500;
+  transition: border-color .15s, background-color .15s;
+}
+.opciones small { font-size: 0.8rem; color: var(--gris); font-weight: 400; }
+.opciones label:hover span { border-color: var(--violeta); }
+.opciones input:checked + span { border-color: var(--violeta); background: var(--violeta-suave); box-shadow: inset 0 0 0 1px var(--violeta); }
+
+.resultado { border-top: 1px solid var(--linea); padding-top: 24px; }
+.resultado-etiqueta { color: var(--gris); font-size: 0.92rem; }
+.resultado-precio { font-family: var(--texto); font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; }
+.resultado-detalle { color: var(--gris); margin-bottom: 22px; }
+.resultado .boton { width: 100%; }
+
+/* ----- 12. Perforaciones ----- */
+.perfo-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.foto-perfo { aspect-ratio: 1; }
+.perfo-intro { color: var(--gris); margin: 14px 0 26px; max-width: 46ch; }
+.precios { list-style: none; border-top: 1px solid var(--linea); }
+.precios li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.precios li span:last-child { font-weight: 600; }
+
+/* ----- 13. Cómo agendar ----- */
+.pasos { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.pasos li { counter-increment: paso; border-top: 1px solid var(--hueso); padding-top: 20px; }
+.pasos li::before { content: counter(paso); display: block; font-family: var(--titulos); font-size: 3rem; color: var(--violeta); line-height: 1; margin-bottom: 12px; }
+.pasos h3 { margin-bottom: 8px; }
+.pasos p { color: var(--gris); }
+.aviso-edad { margin-top: 48px; padding: 16px 20px; border-left: 2px solid var(--violeta); background: var(--superficie); max-width: 720px; color: var(--gris); }
+
+/* ----- 14. Visítanos ----- */
+.visitanos-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.direccion { color: var(--gris); font-size: 1.15rem; margin: 18px 0 30px; }
+.horario { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+.horario th, .horario td { padding: 13px 0; border-bottom: 1px solid var(--linea); text-align: left; font-weight: 400; }
+.horario td { text-align: right; color: var(--gris); }
+.horario tr.hoy th::after { content: "hoy"; margin-left: 10px; font-size: 0.82rem; color: var(--violeta); }
+.horario tr.hoy td { color: var(--hueso); }
+.mapa { aspect-ratio: 4 / 3.2; background: var(--superficie); }
+.mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.92) contrast(.9); }
+
+/* ----- 15. Pie ----- */
+.pie { background: var(--negro); color: #6f6b78; border-top: 1px solid var(--linea); padding: 26px 0; font-size: 0.92rem; }
+.pie-fila { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+/* ----- 16. Tablet y celular ----- */
+@media (max-width: 960px) {
+  .portada-grid, .cotizar-grid, .perfo-grid, .visitanos-grid { grid-template-columns: 1fr; gap: 44px; }
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
+  .artistas { grid-template-columns: 1fr; max-width: 420px; }
+  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seccion { padding: 80px 0; }
+}
+
+@media (max-width: 760px) {
+  .boton-menu { display: block; }
+  .navegacion {
+    position: absolute; top: 74px; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--fondo); border-bottom: 1px solid var(--linea);
+    padding: 0 24px; max-height: 0; overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+  }
+  .navegacion.abierta { max-height: 360px; padding: 8px 24px 20px; }
+  .navegacion a { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .boton-menu[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .boton-menu[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+  .portada { padding: 48px 0 64px; }
+  .galeria { grid-auto-rows: 160px; gap: 8px; }
+  .foto-galeria figcaption { opacity: 1; transform: none; font-size: 1.25rem; padding: 28px 10px 10px; }
+  .foto-galeria figcaption span { display: none; }   /* en celular solo el título; el detalle se ve en el visor */
+  .pasos { grid-template-columns: 1fr; }
+  .cotizador { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

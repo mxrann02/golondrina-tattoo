@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golondrina Tattoo &amp; Piercing | San Luis Río Colorado</title>
+  <meta name="description" content="Estudio de tatuajes y perforaciones. Línea fina, blackwork, tradicional y color. Cotiza por WhatsApp.">
+
+  <!-- Tipografías: Pirata One (títulos góticos) y Hanken Grotesk (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+  <!-- ===== MENÚ ===== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-fila">
+      <a href="#inicio" class="logo">
+        <!-- Golondrina dibujada con SVG (trazo, como un stencil) -->
+        <svg class="logo-ave" viewBox="0 0 48 32" aria-hidden="true">
+          <path d="M2 20c8-1 14-5 19-11 2 4 5 6 9 6l16-9-9 12 9 1-14 4c-4 5-11 7-17 5l-6 4 2-6c-3-1-6-3-9-6z"/>
+          <circle cx="31" cy="12" r="0.9"/>
+        </svg>
+        <span>Golondrina</span>
+      </a>
+
+      <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion">
+        <span></span><span></span>
+      </button>
+
+      <nav class="navegacion" id="navegacion">
+        <a href="#galeria">Trabajos</a>
+        <a href="#artistas">Artistas</a>
+        <a href="#cotizar">Cotizar</a>
+        <a href="#perforaciones">Perforaciones</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== PORTADA (imagen: img/portada.jpg) ===== -->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada-grid">
+        <div class="portada-texto">
+          <h1>Tatuajes hechos con calma, para toda la vida.</h1>
+          <p>Estudio privado en San Luis Río Colorado. Diseños originales en línea fina, blackwork, tradicional y color, y perforaciones con joyería de titanio.</p>
+          <div class="portada-acciones">
+            <a class="boton boton-tinta" href="#cotizar">Cotizar mi tatuaje</a>
+            <a class="enlace" href="#galeria">Ver trabajos</a>
+          </div>
+        </div>
+
+        <figure class="foto foto-portada">
+          <img src="img/portada.jpg" alt="Tatuadora trabajando en el estudio" onerror="this.remove()">
+          <figcaption class="foto-hueco">img/portada.jpg</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== GALERÍA con filtros (imágenes: img/galeria-1.jpg a img/galeria-9.jpg) ===== -->
+    <section class="seccion" id="galeria">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Trabajos recientes</h2>
+          <p>Toca una foto para verla en grande.</p>
+        </div>
+
+        <!-- Filtros: script.js oculta las fotos que no coinciden -->
+        <div class="filtros" role="group" aria-label="Filtrar por estilo">
+          <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" data-filtro="linea-fina" aria-pressed="false">Línea fina</button>
+          <button class="filtro" data-filtro="blackwork" aria-pressed="false">Blackwork</button>
+          <button class="filtro" data-filtro="tradicional" aria-pressed="false">Tradicional</button>
+          <button class="filtro" data-filtro="color" aria-pressed="false">Color</button>
+          <button class="filtro" data-filtro="perforaciones" aria-pressed="false">Perforaciones</button>
+        </div>
+
+        <!-- Cada foto: data-estilo = su categoría. Cambia los textos de figcaption por los tuyos -->
+        <div class="galeria" id="galeria-fotos">
+          <figure class="foto foto-galeria alta" data-estilo="linea-fina" tabindex="0">
+            <img src="img/galeria-1.jpg" alt="Tatuaje de línea fina de rama con flores en el antebrazo" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-1.jpg</span>
+            <figcaption>Rama con flores, línea fina<span>Antebrazo, 3 h, por Sofía</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria" data-estilo="blackwork" tabindex="0">
+            <img src="img/galeria-2.jpg" alt="Tatuaje blackwork geométrico en la pantorrilla" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-2.jpg</span>
+            <figcaption>Geométrico, blackwork<span>Pantorrilla, 4 h, por Emilio</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria" data-estilo="tradicional" tabindex="0">
+            <img src="img/galeria-3.jpg" alt="Tatuaje tradicional de golondrina" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-3.jpg</span>
+            <figcaption>Golondrina, tradicional<span>Pecho, 2 h, por Emilio</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria" data-estilo="perforaciones" tabindex="0">
+            <img src="img/galeria-4.jpg" alt="Perforaciones en la oreja con joyería de titanio" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-4.jpg</span>
+            <figcaption>Helix y conch<span>Titanio grado implante</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria ancha" data-estilo="color" tabindex="0">
+            <img src="img/galeria-5.jpg" alt="Tatuaje a color de flores en el hombro" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-5.jpg</span>
+            <figcaption>Flores a color<span>Hombro, 5 h, por Sofía</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria" data-estilo="linea-fina" tabindex="0">
+            <img src="img/galeria-6.jpg" alt="Tatuaje de letras en línea fina" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-6.jpg</span>
+            <figcaption>Letras finas<span>Clavícula, 1 h, por Sofía</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria alta" data-estilo="blackwork" tabindex="0">
+            <img src="img/galeria-7.jpg" alt="Manga blackwork en el brazo" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-7.jpg</span>
+            <figcaption>Manga, blackwork<span>Brazo completo, 4 sesiones, por Emilio</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria" data-estilo="perforaciones" tabindex="0">
+            <img src="img/galeria-8.jpg" alt="Perforación en la nariz" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-8.jpg</span>
+            <figcaption>Nostril<span>Aro de titanio</span></figcaption>
+          </figure>
+          <figure class="foto foto-galeria" data-estilo="tradicional" tabindex="0">
+            <img src="img/galeria-9.jpg" alt="Tatuaje tradicional de rosa y daga" onerror="this.remove()">
+            <span class="foto-hueco">img/galeria-9.jpg</span>
+            <figcaption>Rosa y daga, tradicional<span>Antebrazo, 3 h, por Emilio</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ARTISTAS (imágenes: img/artista-1.jpg, img/artista-2.jpg, img/artista-3.jpg) ===== -->
+    <section class="seccion seccion-tinta" id="artistas">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Quién te va a tatuar</h2>
+          <p>Cada artista tiene su estilo. Si no sabes con quién, te recomendamos según tu idea.</p>
+        </div>
+
+        <div class="artistas">
+          <article class="artista">
+            <figure class="foto foto-artista">
+              <img src="img/artista-1.jpg" alt="Retrato de Sofía, tatuadora" onerror="this.remove()">
+              <span class="foto-hueco">img/artista-1.jpg</span>
+            </figure>
+            <h3>Sofía Lugo</h3>
+            <p class="artista-estilo">Línea fina, flores y letras</p>
+            <p>Diseños delicados que envejecen bien. Le gusta trabajar piezas pequeñas con mucho detalle.</p>
+          </article>
+          <article class="artista">
+            <figure class="foto foto-artista">
+              <img src="img/artista-2.jpg" alt="Retrato de Emilio, tatuador" onerror="this.remove()">
+              <span class="foto-hueco">img/artista-2.jpg</span>
+            </figure>
+            <h3>Emilio Rocha</h3>
+            <p class="artista-estilo">Blackwork y tradicional</p>
+            <p>Líneas firmes y negros sólidos. Especialista en mangas y piezas grandes por sesiones.</p>
+          </article>
+          <article class="artista">
+            <figure class="foto foto-artista">
+              <img src="img/artista-3.jpg" alt="Retrato de Karla, perforadora" onerror="this.remove()">
+              <span class="foto-hueco">img/artista-3.jpg</span>
+            </figure>
+            <h3>Karla Ibarra</h3>
+            <p class="artista-estilo">Perforaciones</p>
+            <p>Perforadora con certificación en técnica estéril. Te ayuda a elegir la joya para tu anatomía.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COTIZADOR ===== -->
+    <section class="seccion" id="cotizar">
+      <div class="contenedor cotizar-grid">
+        <div class="seccion-encabezado">
+          <h2>Cotiza tu tatuaje</h2>
+          <p>Elige las opciones y te damos un rango de precio. El precio final lo confirmamos al ver tu diseño.</p>
+        </div>
+
+        <form class="cotizador" id="cotizador">
+          <fieldset>
+            <legend>Tamaño aproximado</legend>
+            <div class="opciones">
+              <label><input type="radio" name="tamano" value="chico" checked><span>Chico<small>hasta 5 cm</small></span></label>
+              <label><input type="radio" name="tamano" value="mediano"><span>Mediano<small>5 a 12 cm</small></span></label>
+              <label><input type="radio" name="tamano" value="grande"><span>Grande<small>más de 12 cm</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Zona del cuerpo</legend>
+            <div class="opciones">
+              <label><input type="radio" name="zona" value="brazo" checked><span>Brazo o pierna</span></label>
+              <label><input type="radio" name="zona" value="espalda"><span>Espalda o pecho</span></label>
+              <label><input type="radio" name="zona" value="detalle"><span>Mano, cuello o costillas</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tinta</legend>
+            <div class="opciones">
+              <label><input type="radio" name="tinta" value="negro" checked><span>Solo negro</span></label>
+              <label><input type="radio" name="tinta" value="color"><span>Con color</span></label>
+            </div>
+          </fieldset>
+
+          <!-- script.js calcula el rango y arma el mensaje de WhatsApp -->
+          <div class="resultado" aria-live="polite">
+            <p class="resultado-etiqueta">Precio estimado</p>
+            <p class="resultado-precio" id="resultado-precio">$800 a $1,200</p>
+            <p class="resultado-detalle" id="resultado-detalle">Una sesión de 1 a 2 horas</p>
+            <a class="boton boton-violeta" id="resultado-boton" target="_blank" rel="noopener" href="#">Enviar mi idea por WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== PERFORACIONES (imagen: img/perforaciones.jpg) ===== -->
+    <section class="seccion seccion-piel" id="perforaciones">
+      <div class="contenedor perfo-grid">
+        <figure class="foto foto-perfo">
+          <img src="img/perforaciones.jpg" alt="Joyería de titanio para perforaciones" onerror="this.remove()">
+          <span class="foto-hueco">img/perforaciones.jpg</span>
+        </figure>
+
+        <div>
+          <h2>Perforaciones</h2>
+          <p class="perfo-intro">El precio incluye la joya inicial de titanio grado implante y tu kit de cuidados.</p>
+          <ul class="precios">
+            <li><span>Lóbulo</span><span>$350</span></li>
+            <li><span>Helix o tragus</span><span>$450</span></li>
+            <li><span>Conch o daith</span><span>$550</span></li>
+            <li><span>Nostril o septum</span><span>$500</span></li>
+            <li><span>Ombligo</span><span>$500</span></li>
+            <li><span>Cambio de joya</span><span>desde $150</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CÓMO AGENDAR (es un proceso, por eso lleva números) ===== -->
+    <section class="seccion" id="como-agendar">
+      <div class="contenedor">
+        <div class="seccion-encabezado">
+          <h2>Cómo agendar</h2>
+        </div>
+        <ol class="pasos">
+          <li><h3>Mándanos tu idea</h3><p>Por WhatsApp, con fotos de referencia, tamaño y zona.</p></li>
+          <li><h3>Diseño y anticipo</h3><p>Te enviamos la propuesta. Con un anticipo de $300 apartas tu fecha.</p></li>
+          <li><h3>Tu sesión</h3><p>Ajustamos el diseño en persona antes de empezar. El anticipo se descuenta del total.</p></li>
+          <li><h3>Cuidados</h3><p>Te llevas tus indicaciones por escrito y un retoque sin costo durante el primer mes.</p></li>
+        </ol>
+        <p class="aviso-edad">Solo atendemos a mayores de 18 años. Perforaciones a partir de 16 años con identificación y la presencia de mamá, papá o tutor.</p>
+      </div>
+    </section>
+
+    <!-- ===== VISÍTANOS ===== -->
+    <section class="seccion seccion-tinta" id="visitanos">
+      <div class="contenedor visitanos-grid">
+        <div>
+          <h2>Visítanos</h2>
+          <p class="direccion">Calle Ejemplo 789, Centro<br>San Luis Río Colorado, Sonora</p>
+          <table class="horario" id="horario">
+            <tbody>
+              <tr data-dias="2,3,4,5,6"><th scope="row">Martes a sábado</th><td>11:00 a 20:00</td></tr>
+              <tr data-dias="0"><th scope="row">Domingo</th><td>Solo con cita</td></tr>
+              <tr data-dias="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+          <a class="boton boton-papel" href="https://wa.me/526531124779?text=Hola,%20quiero%20agendar%20una%20cita%20en%20Golondrina" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        </div>
+        <div class="mapa">
+          <iframe title="Mapa de San Luis Río Colorado" loading="lazy"
+            src="https://www.google.com/maps?q=San+Luis+R%C3%ADo+Colorado,+Sonora&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <p>Golondrina Tattoo &amp; Piercing. Negocio ficticio.</p>
+      <p>Diseño y desarrollo: Marian Beltran</p>
+    </div>
+  </footer>
+
+  <!-- Visor de fotos en grande (lo abre script.js) -->
+  <dialog class="visor" id="visor">
+    <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">Cerrar</button>
+    <div class="visor-imagen" id="visor-imagen"></div>
+    <p class="visor-texto" id="visor-texto"></p>
+    <div class="visor-flechas">
+      <button id="visor-anterior">Anterior</button>
+      <button id="visor-siguiente">Siguiente</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
