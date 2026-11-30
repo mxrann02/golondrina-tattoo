@@ -51,9 +51,18 @@ const visorTexto = document.getElementById("visor-texto");
 let indiceActual = 0;
 
 // Solo navegamos entre las fotos visibles (respeta el filtro)
+// isConnected: ignora las fotos que quitamos porque no existían
 function fotosVisibles() {
-  return [...fotos].filter((f) => !f.classList.contains("oculta"));
+  return [...fotos].filter((f) => f.isConnected && !f.classList.contains("oculta"));
 }
+
+// Si a una foto de la galería le falta su archivo (el onerror del HTML quita la imagen),
+// quitamos todo el recuadro para que el visitante no vea huecos vacíos.
+window.addEventListener("load", () => {
+  fotos.forEach((foto) => {
+    if (!foto.querySelector("img")) foto.remove();
+  });
+});
 
 function abrirVisor(foto) {
   const visibles = fotosVisibles();

@@ -4,6 +4,27 @@
    Títulos en letra gótica (Pirata One).
    ========================================================= */
 
+/* ===== FUENTES =====
+   Guardadas en la carpeta fuentes/ (licencia SIL OFL, ver fuentes/LICENCIA-OFL.txt).
+   Las cargamos desde nuestro propio sitio y no desde Google, así el navegador
+   del visitante no manda sus datos a otra empresa. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fuentes/hanken-grotesk.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pirata One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fuentes/pirata-one.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ----- 1. Variables ----- */
 :root {
   --fondo: #0c0b0e;          /* negro principal */
@@ -138,7 +159,8 @@ a:focus-visible, button:focus-visible, figure:focus-visible, input:focus-visible
 }
 .foto-galeria figcaption span { display: block; font-family: var(--texto); font-size: 0.85rem; color: var(--gris); margin-top: 6px; }
 .foto-galeria:hover figcaption, .foto-galeria:focus-visible figcaption { opacity: 1; transform: none; }
-.foto-galeria .foto-hueco { left: auto; right: 12px; top: 10px; bottom: auto; }
+/* Iniciales del artista cuando todavía no hay foto */
+.foto-iniciales { left: 0; right: 0; top: 0; bottom: 0; display: grid; place-items: center; font-family: var(--titulos); font-size: 4.5rem; color: var(--gris); }
 
 /* ----- 9. Visor de fotos ----- */
 .visor {
@@ -217,11 +239,18 @@ a:focus-visible, button:focus-visible, figure:focus-visible, input:focus-visible
 .horario td { text-align: right; color: var(--gris); }
 .horario tr.hoy th::after { content: "hoy"; margin-left: 10px; font-size: 0.82rem; color: var(--violeta); }
 .horario tr.hoy td { color: var(--hueso); }
-.mapa { aspect-ratio: 4 / 3.2; background: var(--superficie); }
-.mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.92) contrast(.9); }
+/* Mapa dibujado con SVG; al tocarlo abre Google Maps */
+.mapa { position: relative; display: block; aspect-ratio: 4 / 3.2; background: var(--superficie); color: var(--hueso); text-decoration: none; border: 1px solid var(--linea); }
+.mapa svg { width: 100%; height: 100%; display: block; }
+.mapa-calle { stroke: var(--linea); stroke-width: 8; fill: none; }
+.mapa-avenida { stroke: #3a3644; stroke-width: 13; fill: none; }
+.mapa-parque { fill: var(--morado-noche); }
+.mapa-pin { fill: var(--violeta); }
+.mapa-boton { position: absolute; left: 16px; bottom: 16px; border: 1px solid var(--hueso); color: var(--hueso); background: var(--fondo); font-weight: 600; padding: 10px 16px; }
+.mapa:hover .mapa-boton, .mapa:focus-visible .mapa-boton { background: var(--hueso); color: var(--fondo); }
 
 /* ----- 15. Pie ----- */
-.pie { background: var(--negro); color: #6f6b78; border-top: 1px solid var(--linea); padding: 26px 0; font-size: 0.92rem; }
+.pie { background: var(--negro); color: #9a95a3; border-top: 1px solid var(--linea); padding: 26px 0; font-size: 0.92rem; }
 .pie-fila { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
 /* ----- 16. Tablet y celular ----- */
@@ -259,3 +288,28 @@ a:focus-visible, button:focus-visible, figure:focus-visible, input:focus-visible
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+
+/* ===== ACCESIBILIDAD: enlace "Saltar al contenido" =====
+   Está escondido arriba y aparece solo al navegar con la tecla Tab. */
+.saltar { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--hueso); color: var(--fondo); padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 12px; outline: 3px solid var(--violeta); outline-offset: 2px; }
+
+/* ===== PIE: enlaces legales ===== */
+.pie-legal { display: flex; gap: 20px; flex-wrap: wrap; }
+.pie-legal a { color: var(--hueso); }
+.pie-nota { flex-basis: 100%; }
+
+/* Nota corta junto a los botones de WhatsApp */
+.nota-privacidad { font-size: 0.86rem; margin-top: 12px; }
+.nota-privacidad a { color: inherit; }
+
+/* ===== PÁGINAS LEGALES (aviso de privacidad y términos) ===== */
+.legal { max-width: 68ch; padding: 56px 0 88px; color: var(--hueso); }
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 8px; }
+.legal h2 { font-size: 1.25rem; margin: 36px 0 10px; }
+.legal p { margin-bottom: 12px; line-height: 1.65; }
+.legal a { color: var(--violeta); }
+.legal-fecha { color: var(--gris); }
+.legal-aviso-demo { background: var(--superficie); border-left: 4px solid var(--violeta); padding: 16px 20px; margin: 24px 0 8px; }
+.legal-volver { color: inherit; font-weight: 600; }
