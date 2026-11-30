@@ -136,7 +136,15 @@ cotizar();   // calcula al abrir la página
 
 
 /* ----- 5. Horario: marcar hoy ----- */
-const hoy = new Date().getDay();
+// Hora del negocio: siempre usamos la hora de Sonora (America/Hermosillo),
+// aunque quien visite la página esté en otra ciudad o en Estados Unidos.
+// toLocaleString convierte la hora actual a la zona de Sonora y new Date la vuelve a leer.
+const ZONA_NEGOCIO = "America/Hermosillo";
+function horaDelNegocio() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: ZONA_NEGOCIO }));
+}
+
+const hoy = horaDelNegocio().getDay();
 document.querySelectorAll("#horario tr").forEach((fila) => {
   if (fila.dataset.dias.split(",").map(Number).includes(hoy)) fila.classList.add("hoy");
 });
