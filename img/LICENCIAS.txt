@@ -1,10 +1,11 @@
 Licencias de las imagenes de este sitio
 
-Fotos (4):
+Fotos (5):
 - artista-1.jpg
 - galeria-1.jpg
 - perforaciones.jpg
 - portada.jpg
+- artista-2.jpg: foto de Parcerografo For, https://www.pexels.com/es-es/foto/manos-tatuando-tiro-vertical-tatuaje-del-brazo-5968440/
 Fuente: Pexels (pexels.com). Licencia de Pexels: uso gratuito, tambien comercial, sin atribucion obligatoria.
 https://www.pexels.com/license/
 Nota: guardar aqui el enlace de cada foto cuando se tenga.
