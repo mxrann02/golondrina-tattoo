@@ -1,6 +1,6 @@
 Licencias de las imagenes de este sitio
 
-Fotos (12):
+Fotos (13):
 - artista-1.jpg
 - galeria-1.jpg
 - perforaciones.jpg
@@ -13,6 +13,7 @@ Fotos (12):
 - galeria-8.jpg: foto de Julio Motta, https://www.pexels.com/es-es/foto/mujer-tenencia-ella-cara-3309590/ (recortada sin ojos)
 - galeria-9.jpg: foto de Moisés Fonseca, https://www.pexels.com/es-es/foto/primer-plano-de-artista-del-tatuaje-creando-tatuaje-en-la-pierna-35658330/
 - galeria-2.jpg: foto de Moisés Fonseca, https://www.pexels.com/es-es/foto/sesion-de-tatuaje-con-diseno-artistico-en-estudio-35742627/
+- galeria-6.jpg: foto de Shaiel Reyes, https://www.pexels.com/es-es/foto/artista-del-tatuaje-trabajando-en-el-diseno-de-un-dragon-en-su-estudio-32225193/
 Fuente: Pexels (pexels.com). Licencia de Pexels: uso gratuito, tambien comercial, sin atribucion obligatoria.
 https://www.pexels.com/license/
 Nota: guardar aqui el enlace de cada foto cuando se tenga.

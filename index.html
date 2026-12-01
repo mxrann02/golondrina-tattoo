@@ -81,7 +81,8 @@
         <!-- Filtros: script.js oculta las fotos que no coinciden -->
         <div class="filtros" role="group" aria-label="Filtrar por estilo">
           <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
-          <button class="filtro" data-filtro="linea-fina" aria-pressed="false">Línea fina</button>
+          <!-- Filtro "Línea fina" oculto hasta tener fotos de ese estilo:
+          <button class="filtro" data-filtro="linea-fina" aria-pressed="false">Línea fina</button> -->
           <button class="filtro" data-filtro="blackwork" aria-pressed="false">Blackwork</button>
           <button class="filtro" data-filtro="tradicional" aria-pressed="false">Tradicional</button>
           <button class="filtro" data-filtro="color" aria-pressed="false">Color</button>
@@ -110,9 +111,9 @@
             <img class="enfoque-maquina" src="img/galeria-5.jpg" alt="Máquina de bobinas rellenando de color una manga en el antebrazo, con guantes negros" onerror="this.remove()">
             <figcaption>Manga a color en proceso<span>Antebrazo, sesión de color, por Emilio</span></figcaption>
           </figure>
-          <figure role="button" class="foto foto-galeria" data-estilo="linea-fina" tabindex="0">
-            <img src="img/galeria-6.jpg" alt="Tatuaje de letras en línea fina" onerror="this.remove()">
-            <figcaption>Letras finas<span>Clavícula, 1 h, por Sofía</span></figcaption>
+          <figure role="button" class="foto foto-galeria" data-estilo="tradicional" tabindex="0">
+            <img class="enfoque-medio" src="img/galeria-6.jpg" alt="Dragón tradicional a color en el muslo, en proceso, con guantes negros" onerror="this.remove()">
+            <figcaption>Dragón tradicional a color<span>Muslo, en proceso, por Emilio</span></figcaption>
           </figure>
           <figure role="button" class="foto foto-galeria alta" data-estilo="blackwork" tabindex="0">
             <img src="img/galeria-7.jpg" alt="Tatuador con cubrebocas y guantes tatuando una manga blackwork bajo una lámpara" onerror="this.remove()">
