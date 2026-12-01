@@ -106,6 +106,7 @@ a:focus-visible, button:focus-visible, figure:focus-visible, input:focus-visible
 /* Para fotos donde lo importante está abajo: recorta desde abajo */
 .foto img.enfoque-abajo { object-position: center 78%; }
 .foto img.enfoque-medio { object-position: center 62%; }
+.foto img.enfoque-arriba { object-position: center 35%; }
 .foto img.enfoque-maquina { object-position: center 57%; }
 .foto-hueco {
   position: absolute; left: 14px; bottom: 12px;
