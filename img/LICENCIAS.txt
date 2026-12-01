@@ -1,0 +1,13 @@
+Licencias de las imagenes de este sitio
+
+Fotos (4):
+- artista-1.jpg
+- galeria-1.jpg
+- perforaciones.jpg
+- portada.jpg
+Fuente: Pexels (pexels.com). Licencia de Pexels: uso gratuito, tambien comercial, sin atribucion obligatoria.
+https://www.pexels.com/license/
+Nota: guardar aqui el enlace de cada foto cuando se tenga.
+
+img/compartir.jpg e img/icono.svg: creados para este sitio por Marian Beltran.
+Fuentes de letra: ver fuentes/LICENCIA-OFL.txt
