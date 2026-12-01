@@ -103,6 +103,8 @@ a:focus-visible, button:focus-visible, figure:focus-visible, input:focus-visible
   background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(143,114,255,.10) 14px 15px);
 }
 .foto img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+/* Para fotos donde lo importante está abajo: recorta desde abajo */
+.foto img.enfoque-abajo { object-position: center 78%; }
 .foto-hueco {
   position: absolute; left: 14px; bottom: 12px;
   font-size: 0.8rem; color: var(--violeta);
