@@ -1,6 +1,6 @@
 Licencias de las imagenes de este sitio
 
-Fotos (7):
+Fotos (8):
 - artista-1.jpg
 - galeria-1.jpg
 - perforaciones.jpg
@@ -8,6 +8,7 @@ Fotos (7):
 - artista-2.jpg: foto de Parcerografo For, https://www.pexels.com/es-es/foto/manos-tatuando-tiro-vertical-tatuaje-del-brazo-5968440/
 - galeria-3.jpg: foto de Sebastian Bautista, https://www.pexels.com/es-es/foto/mujer-arte-equipo-pierna-13743029/
 - galeria-7.jpg: foto de isabel ph, https://www.pexels.com/es-es/foto/ligero-hombre-manos-trabajando-18875617/
+- galeria-4.jpg: foto de Angela Roma, https://www.pexels.com/es-es/foto/ligero-soleado-moda-mujer-7479975/
 Fuente: Pexels (pexels.com). Licencia de Pexels: uso gratuito, tambien comercial, sin atribucion obligatoria.
 https://www.pexels.com/license/
 Nota: guardar aqui el enlace de cada foto cuando se tenga.
